@@ -1,65 +1,68 @@
-import Image from "next/image";
+import { ForumThreadRow, GuideCard, ResourceCard } from "@/components/community-cards";
+import { SiteShell } from "@/components/site-shell";
+import { forumThreads, guides, resources } from "@/lib/mock-data";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <SiteShell
+      title="Push Fusion to the Max"
+      subtitle="Community-first platform for advanced tips, templates, tool databases, and custom post processors."
+    >
+      <section className="grid gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-6 md:grid-cols-3">
+        <div>
+          <p className="text-sm text-slate-300">Guides and tips</p>
+          <p className="mt-2 text-2xl font-bold text-sky-300">2,140</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div>
+          <p className="text-sm text-slate-300">Templates shared</p>
+          <p className="mt-2 text-2xl font-bold text-emerald-300">980</p>
         </div>
-      </main>
-    </div>
+        <div>
+          <p className="text-sm text-slate-300">Custom post processors</p>
+          <p className="mt-2 text-2xl font-bold text-violet-300">670</p>
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-xl font-semibold">Featured Resources</h2>
+          <Link href="/resources" className="text-sm text-sky-300 hover:text-sky-200">
+            View all
+          </Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {resources.map((resource) => (
+            <ResourceCard key={resource.id} resource={resource} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-xl font-semibold">Latest Guides</h2>
+          <Link href="/guides" className="text-sm text-sky-300 hover:text-sky-200">
+            View all
+          </Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {guides.map((guide) => (
+            <GuideCard key={guide.id} guide={guide} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10 rounded-xl border border-slate-800 bg-slate-900 p-4">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-xl font-semibold">Forum Highlights</h2>
+          <Link href="/forum" className="text-sm text-sky-300 hover:text-sky-200">
+            Go to forum
+          </Link>
+        </div>
+        {forumThreads.map((thread) => (
+          <ForumThreadRow key={thread.id} thread={thread} />
+        ))}
+      </section>
+    </SiteShell>
   );
 }
